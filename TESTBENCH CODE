@@ -1,0 +1,33 @@
+`timescale 1ns/1ps
+
+module tb_mini_processor;
+
+reg clk, reset;
+reg [3:0] a, b;
+wire [3:0] result;
+wire cout;
+
+mini_processor uut(
+    .clk(clk),
+    .reset(reset),
+    .a(a),
+    .b(b),
+    .result(result),
+    .cout(cout)
+);
+
+// Clock generation
+always #5 clk = ~clk;
+
+initial begin
+    clk = 0;
+    reset = 1;
+    a = 4'b0101; // 5
+    b = 4'b0011; // 3
+
+    #10 reset = 0;
+
+    #100 $finish;
+end
+
+endmodule
