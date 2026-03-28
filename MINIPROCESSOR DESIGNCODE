@@ -1,0 +1,41 @@
+module mini_processor(
+    input clk,
+    input reset,
+    input [3:0] a,
+    input [3:0] b,
+    output [3:0] result,
+    output cout
+);
+
+wire [1:0] sel;
+wire [3:0] alu_out;
+wire [3:0] reg_out;
+
+// Control Unit
+control_unit CU(
+    .clk(clk),
+    .reset(reset),
+    .sel(sel)
+);
+
+// ALU
+ALU alu1(
+    .a(a),
+    .b(b),
+    .sel(sel),
+    .result(alu_out),
+    .cout(cout)
+);
+
+// Register
+register reg1(
+    .clk(clk),
+    .reset(reset),
+    .d(alu_out),
+    .q(reg_out)
+);
+
+// Final Output
+assign result = reg_out;
+
+endmodule
